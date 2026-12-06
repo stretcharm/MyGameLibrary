@@ -14,3 +14,5 @@ playnite_export/
 
 tmp/
 .pytest_cache/
+
+.env

@@ -142,4 +142,19 @@ DISCONNECT;
 The `quack` extension is installed on first use, which needs internet access
 once.
 
+## PowerShell helpers
+
+```
+.\run_quack.ps1      # gamelib-server; run in its own terminal, Ctrl+C to stop
+.\run_export.ps1     # gamelib-export, then gamelib-insights
+```
+
+Both load a `.env` file in the project folder (e.g. `GAMELIB_QUACK_TOKEN=...`,
+`GAMELIB_LITEDB=...`) without overriding variables already set, and run through
+`uv` so the project's DuckDB build is used. Extra arguments go to
+`gamelib-server` / `gamelib-export` respectively. `run_export.ps1` still builds
+the dashboard if the export reports partial failures, then exits with the
+export's code; it uses the default database path, so don't combine it with
+`--out` or `--duckdb`.
+
 Run tests: `uv run pytest`
